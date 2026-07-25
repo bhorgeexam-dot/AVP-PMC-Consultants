@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVP Consultants | Project Management Consultancy Mumbai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #c2410c;
+            transform: translateY(-2px);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-[#f8f5f0] text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-teal-500 via-purple-500 to-orange-500 flex items-center justify-center text-white font-bold text-xl rounded">AVP</div>
+                <div>
+                    <span class="heading-font text-2xl font-bold tracking-tight">AVP</span>
+                    <span class="text-sm text-gray-500 block -mt-1">CONSULTANTS</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-gray-700">Home</a>
+                <a href="#about" class="nav-link text-gray-700">About</a>
+                <a href="#services" class="nav-link text-gray-700">Services</a>
+                <a href="#sectors" class="nav-link text-gray-700">Sectors</a>
+                <a href="#portfolio" class="nav-link text-gray-700">Projects</a>
+                <a href="#why" class="nav-link text-gray-700">Why AVP</a>
+                <a href="#contact" class="nav-link text-gray-700">Contact</a>
+            </div>
+            <a href="#contact" class="bg-[#9c6644] hover:bg-[#7c4d32] text-white px-6 py-3 rounded-full text-sm font-semibold transition">Get In Touch</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="heading-font text-6xl md:text-7xl font-bold leading-tight mb-6">AVP Project Management Consultancy</h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">Delivering excellence in project planning, execution, and oversight across diverse sectors with unwavering commitment to quality, safety, and timely delivery.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#portfolio" class="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center justify-center hover:bg-gray-100 transition">View Our Projects</a>
+                    <a href="#contact" class="border-2 border-white px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center justify-center hover:bg-white hover:text-gray-900 transition">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 bg-white/90 text-gray-900 px-10 py-6 rounded-3xl shadow-2xl flex gap-12 text-center">
+            <div>
+                <div id="stat1" class="stat-number text-[#9c6644]">95</div>
+                <div class="text-xs uppercase tracking-widest">Client Satisfaction</div>
+            </div>
+            <div>
+                <div id="stat2" class="stat-number text-[#9c6644]">100</div>
+                <div class="text-xs uppercase tracking-widest">Safety Compliance</div>
+            </div>
+            <div>
+                <div id="stat3" class="stat-number text-[#9c6644]">85</div>
+                <div class="text-xs uppercase tracking-widest">On-Time Delivery</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Teaser -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="heading-font text-5xl font-semibold mb-8">Building Tomorrow,<br>Managing Today</h2>
+                <p class="text-lg text-gray-600 mb-8">AVP Consultants is a dynamic Project Management Consultancy firm established in 2017, specializing in Structural and PMC services. We have successfully delivered numerous high-value projects across residential, commercial, hospitality, and institutional sectors in Mumbai and beyond.</p>
+                <a href="#about-full" onclick="document.getElementById('about-full').scrollIntoView({ behavior: 'smooth' });" class="inline-flex items-center text-[#9c6644] font-medium">Learn more about us <i class="ml-2 fas fa-arrow-right"></i></a>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <h3 class="font-semibold mb-2">Since</h3>
+                    <div class="text-6xl font-bold text-[#9c6644]">2017</div>
+                </div>
+                <div class="bg-[#f8f5f0] p-8 rounded-3xl">
+                    <h3 class="font-semibold mb-2">Projects</h3>
+                    <div class="text-6xl font-bold text-[#9c6644]">30+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl font-semibold mb-4">Comprehensive PMC Services</h2>
+                <p class="max-w-md mx-auto text-gray-600">From conception to completion, we provide end-to-end project management expertise.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service cards will be populated via JS or manually -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📅</div>
+                    <h3 class="text-2xl font-semibold mb-3">Project Planning &amp; Scheduling</h3>
+                    <p class="text-gray-600">Using Primavera P6 and MS Project for detailed schedules, critical path analysis, and resource allocation.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📐</div>
+                    <h3 class="text-2xl font-semibold mb-3">Design &amp; Drawing Coordination</h3>
+                    <p class="text-gray-600">Seamless integration of architectural, structural, and MEP designs with clash detection.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📋</div>
+                    <h3 class="text-2xl font-semibold mb-3">Tendering &amp; Bid Management</h3>
+                    <p class="text-gray-600">End-to-end tender process, bid evaluation, and contractor selection.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">💰</div>
+                    <h3 class="text-2xl font-semibold mb-3">Cost Estimation &amp; Budget Control</h3>
+                    <p class="text-gray-600">Accurate estimations, cash flow management, and financial monitoring.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🤝</div>
+                    <h3 class="text-2xl font-semibold mb-3">Vendor Selection &amp; Contract Management</h3>
+                    <p class="text-gray-600">Strategic vendor evaluation and comprehensive contract administration.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm project-card">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🏗️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Construction Supervision</h3>
+                    <p class="text-gray-600">On-site monitoring, quality inspections, and adherence to specifications.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="services.html" class="inline-block bg-[#9c6644] text-white px-8 py-4 rounded-full font-semibold">Explore All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors -->
+    <section id="sectors" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl font-semibold mb-4">Sectors We Serve</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group">
+                    <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://picsum.photos/id/1016/800/600')"></div>
+                    <h3 class="text-2xl font-semibold mb-2">Residential</h3>
+                    <p class="text-gray-600">High-rise apartments, gated communities, villas and affordable housing.</p>
+                </div>
+                <div class="group">
+                    <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://picsum.photos/id/1074/800/600')"></div>
+                    <h3 class="text-2xl font-semibold mb-2">Commercial</h3>
+                    <p class="text-gray-600">Office complexes, retail centres, malls, and mixed-use developments.</p>
+                </div>
+                <div class="group">
+                    <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://picsum.photos/id/106/800/600')"></div>
+                    <h3 class="text-2xl font-semibold mb-2">Hospitality</h3>
+                    <p class="text-gray-600">Hotels, resorts, restaurants, and entertainment venues.</p>
+                </div>
+                <div class="group">
+                    <div class="h-80 bg-cover bg-center rounded-3xl mb-6" style="background-image: url('https://picsum.photos/id/201/800/600')"></div>
+                    <h3 class="text-2xl font-semibold mb-2">Healthcare &amp; Institutional</h3>
+                    <p class="text-gray-600">Hospitals, educational institutions, government buildings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Teaser -->
+    <section id="portfolio" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="heading-font text-5xl font-semibold">Featured Projects</h2>
+                </div>
+                <a href="portfolio.html" class="text-[#9c6644] flex items-center gap-2 font-medium">View All Projects <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Featured projects -->
+                <div class="project-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1015/600/400" class="w-full h-64 object-cover" alt="Statue of Truth">
+                    <div class="p-6">
+                        <div class="flex justify-between text-sm mb-3">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">Completed</span>
+                            <span class="text-gray-500">Ajmer, Rajasthan</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-1">Statue of Truth</h3>
+                        <p class="text-gray-600 text-sm">Complete PMC Services</p>
+                    </div>
+                </div>
+                <!-- More cards similarly -->
+                <div class="project-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/870/600/400" class="w-full h-64 object-cover" alt="DHIMSR Hospital">
+                    <div class="p-6">
+                        <div class="flex justify-between text-sm mb-3">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full">Ongoing</span>
+                            <span class="text-gray-500">Amravati, MH</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-1">DHIMSR Hospital</h3>
+                        <p class="text-gray-600 text-sm">Full-spectrum PMC • 225,000 sqft</p>
+                    </div>
+                </div>
+                <div class="project-card bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1060/600/400" class="w-full h-64 object-cover" alt="Brightland">
+                    <div class="p-6">
+                        <div class="flex justify-between text-sm mb-3">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">Ongoing</span>
+                            <span class="text-gray-500">Khar (W), Mumbai</span>
+                        </div>
+                        <h3 class="font-semibold text-xl mb-1">Brightland</h3>
+                        <p class="text-gray-600 text-sm">L N Developers • 41,500 sqft</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why AVP -->
+    <section id="why" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-5xl font-semibold text-center mb-16">Why Choose AVP</h2>
+            <div class="grid lg:grid-cols-3 gap-10">
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-teal-100 rounded-3xl flex items-center justify-center text-4xl mb-8">🛠️</div>
+                    <h3 class="text-2xl font-semibold mb-4">Technical Excellence</h3>
+                    <p class="text-gray-600">Highly qualified team, BIM, Primavera P6, MS Project, ERP systems and continuous development.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-amber-100 rounded-3xl flex items-center justify-center text-4xl mb-8">🤝</div>
+                    <h3 class="text-2xl font-semibold mb-4">Stakeholder Coordination</h3>
+                    <p class="text-gray-600">Seamless liaison with clients, contractors, consultants and regulatory authorities.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-rose-100 rounded-3xl flex items-center justify-center text-4xl mb-8">🏆</div>
+                    <h3 class="text-2xl font-semibold mb-4">Delivery Excellence</h3>
+                    <p class="text-gray-600">Proven track record of on-time, on-budget delivery with rigorous quality and safety standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="py-16 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-gray-500 mb-8 text-sm tracking-widest">TRUSTED BY LEADING DEVELOPERS</p>
+            <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-10 opacity-75">
+                <div class="text-2xl font-medium">DSD Group</div>
+                <div class="text-2xl font-medium">Mahindra Trust</div>
+                <div class="text-2xl font-medium">Navkarmik Infra</div>
+                <div class="text-2xl font-medium">Lenna Group</div>
+                <div class="text-2xl font-medium">L N Developers</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Teaser -->
+    <footer id="contact" class="bg-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-teal-400 to-orange-400 flex items-center justify-center text-white font-bold text-2xl rounded">AVP</div>
+                    <span class="heading-font text-3xl">AVP Consultants</span>
+                </div>
+                <p class="text-gray-400 max-w-sm">Your trusted partner for professional project management consultancy services since 2017.</p>
+                
+                <div class="mt-12">
+                    <h4 class="font-medium mb-4">Corporate Office</h4>
+                    <p class="text-gray-400">5EDC, Plot No.17-18, Dr. Ambedkar Road,<br>Borivali (West), Mumbai, Maharashtra</p>
+                    <div class="mt-8 space-y-3">
+                        <p><a href="tel:9833933793" class="hover:text-[#f5b788]">98339 33793</a> / <a href="tel:8652244888" class="hover:text-[#f5b788]">86522 44888</a></p>
+                        <p><a href="mailto:abhijit.p@avpconsultants.in" class="hover:text-[#f5b788]">abhijit.p@avpconsultants.in</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-2xl font-semibold mb-8">Let's Build Together</h3>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name" class="bg-gray-800 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#9c6644]">
+                        <input type="email" placeholder="Email Address" class="bg-gray-800 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#9c6644]">
+                    </div>
+                    <input type="tel" placeholder="Phone Number" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#9c6644]">
+                    <textarea placeholder="Tell us about your project..." rows="5" class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#9c6644]"></textarea>
+                    <button type="submit" class="w-full bg-[#9c6644] hover:bg-[#c2410c] py-5 rounded-2xl font-semibold text-lg transition">Send Message</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="text-center text-xs text-gray-500 mt-20">
+            © 2026 AVP Consultants. All Rights Reserved. | Mumbai, India
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included
+        // Animate stats
+        function animateValue(id, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                document.getElementById(id).textContent = value;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    document.getElementById(id).textContent = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger animations when scrolled into view
+        function handleScroll() {
+            const stats = document.querySelector('.hero-bg');
+            if (stats.getBoundingClientRect().top < window.innerHeight * 0.7) {
+                animateValue("stat1", 0, 95, 1500);
+                animateValue("stat2", 0, 100, 1600);
+                animateValue("stat3", 0, 85, 1700);
+                window.removeEventListener('scroll', handleScroll);
+            }
+        }
+        window.addEventListener('scroll', handleScroll);
+
+        // Simple form submission alert
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been received. We'll get back to you shortly.");
+            this.reset();
+        });
+
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').length > 1) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - AVP Consultants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+        .project-card { transition: all 0.3s ease; }
+        .project-card:hover { transform: scale(1.03); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="bg-[#f8f5f0]">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-teal-500 via-purple-500 to-orange-500 flex items-center justify-center text-white font-bold text-xl rounded">AVP</div>
+                <div class="heading-font text-2xl font-bold">AVP</div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-gray-700">Home</a>
+                <a href="about.html" class="nav-link text-gray-700">About</a>
+                <a href="services.html" class="nav-link text-gray-700">Services</a>
+                <a href="portfolio.html" class="nav-link text-[#9c6644] font-semibold">Projects</a>
+                <a href="index.html#contact" class="nav-link text-gray-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-12 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h1 class="heading-font text-6xl font-bold text-center">Project Portfolio</h1>
+            <p class="text-center text-gray-600 mt-4">Delivering excellence across sectors</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="max-w-7xl mx-auto px-6 py-8 border-b flex flex-wrap gap-4 justify-center">
+        <button onclick="filterProjects('all')" class="active-filter px-6 py-3 rounded-full border font-medium">All Projects</button>
+        <button onclick="filterProjects('residential')" class="px-6 py-3 rounded-full border font-medium hover:bg-gray-100">Residential</button>
+        <button onclick="filterProjects('commercial')" class="px-6 py-3 rounded-full border font-medium hover:bg-gray-100">Commercial</button>
+        <button onclick="filterProjects('hospitality')" class="px-6 py-3 rounded-full border font-medium hover:bg-gray-100">Hospitality</button>
+        <button onclick="filterProjects('healthcare')" class="px-6 py-3 rounded-full border font-medium hover:bg-gray-100">Healthcare</button>
+        <select onchange="filterByStatus(this)" class="px-6 py-3 rounded-full border">
+            <option value="">All Status</option>
+            <option value="Completed">Completed</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Upcoming">Upcoming</option>
+        </select>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="projects-grid" class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Populated by JS -->
+    </div>
+
+    <!-- Modal -->
+    <div id="project-modal" class="modal">
+        <div class="bg-white max-w-4xl w-full mx-4 rounded-3xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-3xl text-white bg-black/50 hover:bg-black/70 w-10 h-10 rounded-full flex items-center justify-center z-10">×</button>
+                <img id="modal-image" src="" class="w-full h-96 object-cover" alt="">
+            </div>
+            <div class="p-10">
+                <h2 id="modal-title" class="heading-font text-4xl font-bold mb-2"></h2>
+                <div id="modal-meta" class="flex gap-6 text-sm mb-8"></div>
+                <div id="modal-desc" class="prose text-gray-600"></div>
+                <button onclick="closeModal()" class="mt-10 bg-[#9c6644] text-white px-8 py-4 rounded-full">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            { id: 1, name: "Statue of Truth", sector: "residential", status: "Completed", location: "Ajmer, Rajasthan", area: "Landmark", img: "https://picsum.photos/id/1015/800/600", desc: "Complete PMC services for this iconic project." },
+            { id: 2, name: "DHIMSR Hospital", sector: "healthcare", status: "Ongoing", location: "Amravati, Maharashtra", area: "225,000 sqft", img: "https://picsum.photos/id/870/800/600", desc: "Full-spectrum PMC including MEP for major hospital." },
+            { id: 3, name: "Brightland", sector: "residential", status: "Ongoing", location: "Khar (W), Mumbai", area: "41,500 sqft, 2B+G+14FL", img: "https://picsum.photos/id/1060/800/600", desc: "L N Developers residential tower." },
+            { id: 4, name: "Shiv Varddan", sector: "residential", status: "Ongoing", location: "Kandivali (W)", area: "900,000 sqft", img: "https://picsum.photos/id/133/800/600", desc: "Large mixed residential/commercial development." },
+            { id: 5, name: "ITC Satorii", sector: "hospitality", status: "Ongoing", location: "Karjat, Maharashtra", area: "65,000 sqft", img: "https://picsum.photos/id/106/800/600", desc: "4 villas + amenity + SPA." },
+            { id: 6, name: "Arham", sector: "residential", status: "Ongoing", location: "Borivali (W)", area: "155,078 sqft", img: "https://picsum.photos/id/1016/800/600", desc: "DSD Group high-rise." },
+            // Add 10+ more from PDF...
+        ];
+
+        function renderProjects(filteredProjects) {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+            filteredProjects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card bg-white rounded-3xl overflow-hidden shadow-sm cursor-pointer';
+                card.innerHTML = `
+                    <img src="${project.img}" class="w-full h-64 object-cover" alt="${project.name}">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs uppercase tracking-widest bg-green-100 text-green-700 px-4 py-1 rounded-full">${project.status}</span>
+                            <span class="text-gray-500 text-sm">${project.location}</span>
+                        </div>
+                        <h3 class="font-semibold text-xl">${project.name}</h3>
+                        <p class="text-gray-600 text-sm mt-1">${project.area}</p>
+                    </div>
+                `;
+                card.onclick = () => showModal(project);
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(sector) {
+            let filtered = projects;
+            if (sector !== 'all') {
+                filtered = projects.filter(p => p.sector === sector);
+            }
+            renderProjects(filtered);
+        }
+
+        function filterByStatus(select) {
+            const status = select.value;
+            let filtered = projects;
+            if (status) {
+                filtered = projects.filter(p => p.status === status);
+            }
+            renderProjects(filtered);
+        }
+
+        function showModal(project) {
+            document.getElementById('modal-image').src = project.img;
+            document.getElementById('modal-title').textContent = project.name;
+            document.getElementById('modal-meta').innerHTML = `
+                <div><strong>Sector:</strong> ${project.sector.charAt(0).toUpperCase() + project.sector.slice(1)}</div>
+                <div><strong>Status:</strong> ${project.status}</div>
+                <div><strong>Location:</strong> ${project.location}</div>
+            `;
+            document.getElementById('modal-desc').innerHTML = `<p>${project.desc}</p><p class="mt-4">AVP provided complete PMC services ensuring quality, safety and timely delivery.</p>`;
+            document.getElementById('project-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').style.display = 'none';
+        }
+
+        // Initial render
+        renderProjects(projects);
+    </script>
+</body>
+</html>
